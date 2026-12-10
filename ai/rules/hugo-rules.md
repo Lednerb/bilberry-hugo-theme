@@ -39,8 +39,9 @@ follow the patterns already used in `v4/`, and modernize code only when a task a
   `partials/content-type/` for the content types and `shortcodes/` for shortcodes.
 - Read theme params through `.Site.Params` with a `default` where a missing value must not break the
   site, as the existing templates do.
-- Make optional features and third-party integrations (comments, analytics, search, external scripts or
-  fonts) opt-in through params, so a site that does not enable them loads nothing from third parties.
+- Make new optional features and third-party integrations (comments, analytics, search, external
+  scripts or fonts) opt-in through params, so a site that does not enable them loads nothing new from
+  third parties. Existing defaults are listed under [Legacy Exceptions](#legacy-exceptions).
   New commenting engines must meet the criteria in the README's **Comments** section.
 - Do not hardcode user-visible text. Use `i18n` with a key in `v4/i18n/en.toml`, and add the key to the
   other language files. Use the English text when no translation is available and say so in the pull
@@ -69,6 +70,7 @@ it implements, asks for the change:
 | Sass `@import` and global functions such as `darken()` | `v4/assets/sass/` | Migration is planned in issue #801. Dark mode depends on importing the theme a second time inside `.dark-mode`. |
 | `layouts/partials/` and `layouts/_default/` instead of the newer `_partials/` layout | `v4/layouts/` | Hugo still supports the older structure, and sites may override these paths. |
 | Concatenated, non-module JavaScript and jQuery | `v4/assets/js/`, `js.html` | Existing behavior and vendor libraries depend on it. |
+| Default avatar from Libravatar and default social-card image from Gravatar | `partials/header.html`, `_default/baseof.html` | Existing sites rely on these defaults when no custom avatar or image is set. |
 | v3 theme files | repository root | Discontinued; kept for existing sites. |
 
 ## Example Site and Content
