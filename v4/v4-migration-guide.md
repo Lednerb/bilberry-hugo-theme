@@ -1,8 +1,9 @@
 ## v4 Migration Guide
 
-**IMPORTANT** The Hugo version was bumped to `v0.153.5 extended`. Therefore, you should upgrade Hugo
-in your local development environment and, if necessary, in the corresponding deployment
-configuration file.
+**IMPORTANT** The Hugo version was bumped to `v0.171.2 extended`, which requires
+[Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) to compile the theme's Sass files.
+Therefore, you should upgrade Hugo and install Dart Sass in your local development environment and,
+if necessary, in the corresponding deployment configuration file.
 
 ### Site Configuration File
 Rename the site's configuration file from `config.toml` to `hugo.toml`.

@@ -20,8 +20,11 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: '0.153.5'
+          hugo-version: '0.171.2'
           extended: true
+
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
 
       - name: Run tests
         run: ./v4/tests/exampleSite/test-theme.sh

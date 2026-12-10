@@ -1,7 +1,8 @@
 ## v4 Developer Guide
 
 ### Prerequisites
-- **Hugo** (version >= 0.153.5 **extended**), see this installation [guide](https://gohugo.io/getting-started/installing/).
+- **Hugo** (version >= 0.171.2 **extended**), see this installation [guide](https://gohugo.io/getting-started/installing/).
+- **Dart Sass**, required by Hugo to compile the theme's Sass files, see this installation [guide](https://gohugo.io/functions/css/sass/#dart-sass).
 - **Git**, see this installation [guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 - **Go** (version >= 1.25.7), see this installation [guide](https://go.dev/doc/install).
 - **Node.js** (version >= v23.6.1) with **npm** (version >= 10.9.2), see this
