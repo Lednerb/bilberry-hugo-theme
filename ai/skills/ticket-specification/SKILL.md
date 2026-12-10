@@ -22,7 +22,7 @@ or an AI agent can implement and verify.
    - State what is out of scope.
    - Leave open decisions open: describe the options, who decides and what the decision blocks. Do not
      choose an outcome on the maintainer's behalf.
-4. Check the draft: every bracketed prompt is replaced or removed, every requirement maps to an
+4. Check the draft: every `<...>` prompt is replaced or removed, every requirement maps to an
    acceptance criterion, file paths and line numbers match the current code, and links work.
 5. Show the draft to the user. Update the GitHub issue only with the user's explicit approval, then read
    the published body back and confirm it matches.
