@@ -10,11 +10,9 @@
 
 ----
 
-This guide is for the `v4` version. For `v3`, please use this [guide](../v3-README.md).
+If you are still using the discontinued `v3` version, please read the migration [guide](../v4/v4-migration-guide.md).
 
-**IMPORTANT** `v3` is no longer supported. If you want to migrate from `v3` to `v4`, please read the migration [guide](../v4/v4-migration-guide.md).
-
-For those who want to contribute to or customize the Bilberry Hugo theme, please see the developer [guide](../v4/v4-developer-guide.md).
+For those who want to contribute to or customize the Bilberry Hugo theme, please see the contributing [guide](../CONTRIBUTING.md).
 
 ----
 
