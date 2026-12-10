@@ -8,6 +8,7 @@
   - [Tests](#tests)
   - [Upgrading Hugo](#upgrading-hugo)
   - [Submitting Changes](#submitting-changes)
+  - [AI-Assisted Development](#ai-assisted-development)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -114,3 +115,29 @@ If you want to integrate a new commenting engine, check the criteria listed in t
 [Comments](v4/README.md#comments) section of the README first.
 
 For questions and ideas, see the [Support and Discussions](v4/README.md#support-and-discussions) section of the README.
+
+## AI-Assisted Development
+
+You may use AI coding agents, such as Claude Code or Codex, to contribute to this repository. You remain
+responsible for every change you submit: review the generated code, run the checks described above and
+make sure your pull request describes the change and its validation accurately.
+
+The repository contains instructions that AI agents load automatically. They apply only to work done
+with AI; contributors who do not use AI can ignore them.
+
+- [`AGENTS.md`](AGENTS.md): the entry point for AI agents. Codex reads it directly, and Claude Code
+  imports it through [`CLAUDE.md`](CLAUDE.md).
+- [`ai/rules/`](ai/rules): the rules agents follow, for Git (branches, commits, pull requests and
+  merges) and for Hugo development in `v4`, including the legacy patterns that must stay as they are.
+- [`ai/templates/`](ai/templates): templates for issue specifications, pull request descriptions and
+  pull request reviews.
+- [`ai/skills/`](ai/skills): the `ticket-specification`, `pr-description` and `pr-review` workflows
+  that use these templates. [`.claude/skills/`](.claude/skills) and [`.agents/skills/`](.agents/skills)
+  contain thin adapters that make them available in Claude Code and Codex.
+
+Ask your agent, for example, to "draft the description for this pull request" or to "review pull
+request #123"; it uses the matching skill and template. The agent asks for your approval before it
+commits, pushes, or changes anything on GitHub.
+
+When you change these instructions, keep `AGENTS.md`, the rules, the templates, the skills and both sets
+of adapters consistent, and keep the adapters' `name` and `description` identical to the skill's.
