@@ -136,8 +136,9 @@ with AI; contributors who do not use AI can ignore them.
   contain thin adapters that make them available in Claude Code and Codex.
 
 Ask your agent, for example, to "draft the description for this pull request" or to "review pull
-request #123"; it uses the matching skill and template. The agent asks for your approval before it
-commits, pushes, or changes anything on GitHub.
+request #123"; it uses the matching skill and template. The instructions tell the agent to ask for
+your approval before it commits, pushes, or changes anything on GitHub, but they cannot enforce it:
+check what your agent is allowed to do in its own settings.
 
 When you change these instructions, keep `AGENTS.md`, the rules, the templates, the skills and both sets
 of adapters consistent, and keep the adapters' `name` and `description` identical to the skill's.
