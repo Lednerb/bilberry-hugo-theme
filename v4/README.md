@@ -14,6 +14,8 @@ If you are still using the discontinued `v3` version, please read the migration 
 
 For those who want to contribute to or customize the Bilberry Hugo theme, please see the contributing [guide](../CONTRIBUTING.md).
 
+**AI disclaimer:** AI-assisted contributions are permitted in this repository. Contributors remain responsible for reviewing and testing every change they submit, and parts of the theme, its documentation and its pull requests may be created with the help of AI coding agents. See [AI-Assisted Development](../CONTRIBUTING.md#ai-assisted-development) for details.
+
 ----
 
 **Bilberry** is a premium [Hugo](https://gohugo.io) theme with many great features.
