@@ -83,8 +83,10 @@ Examples: `fix: replace removed .Site.Languages check in language choosers`,
 ## Pull Requests
 
 - Open pull requests against `master` unless the task names another base.
-- Title the pull request like a commit subject that summarizes the whole pull request. When an issue is
-  delivered in several pull requests, append ` - PR<n>` with the planned sequence number.
+- Title the pull request like a commit subject that summarizes the whole pull request, and always
+  append ` - PR<n>`, where `<n>` is the pull request's planned sequence number within its issue. Use
+  ` - PR1` also when a single pull request delivers the issue and for ad hoc changes without an issue.
+  Example: `chore(ci): update GitHub Actions to latest major versions - PR1`.
 - Write the description with the [`pr-description`](../skills/pr-description/SKILL.md) skill.
 - Update the description when the scope or validation results change, so it never claims a result that
   did not happen.
