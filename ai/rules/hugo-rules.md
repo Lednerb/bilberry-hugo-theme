@@ -28,15 +28,17 @@ follow the patterns already used in `v4/`, and modernize code only when a task a
   `deprecated` message in the build output as a defect of the change.
 - When the minimum Hugo version changes, follow the **Upgrading Hugo** checklist in
   [`CONTRIBUTING.md`](../../CONTRIBUTING.md#upgrading-hugo) and update every place it lists.
-- Treat theme params, shortcodes, archetypes, content types and CSS classes used by JavaScript as the
-  theme's public interface. Do not rename or remove them without a migration guide entry in
-  [`v4/v4-migration-guide.md`](../../v4/v4-migration-guide.md).
+- Treat theme params, shortcodes, archetypes, content types, the hook partials in
+  `v4/layouts/partials/hooks/` and CSS classes used by JavaScript as the theme's public interface. Do
+  not rename or remove them without a migration guide entry in [`v4/v4-migration-guide.md`](../../v4/v4-migration-guide.md).
 
 ## Templates
 
-- Put templates in the existing structure of `v4/layouts/`: `_default/` for base and list or single
-  templates, `_default/_markup/` for render hooks, `partials/` for reusable parts,
-  `partials/content-type/` for the content types and `shortcodes/` for shortcodes.
+- Put templates in the existing structure of `v4/layouts/`: `_default/` for base and generic list or
+  single templates, `<type>/` (for example `archive/` or `link/`) for templates of one content type,
+  `taxonomy/` for taxonomy term pages, `_default/_markup/` for render hooks, `partials/` for reusable
+  parts, `partials/content-type/` for the content types, `partials/hooks/` for the comment-only
+  extension points that sites override, and `shortcodes/` for shortcodes.
 - Read theme params through `.Site.Params` with a `default` where a missing value must not break the
   site, as the existing templates do.
 - Make new optional features and third-party integrations (comments, analytics, search, external
