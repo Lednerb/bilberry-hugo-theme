@@ -6,8 +6,8 @@ categories: ['Code', 'Tutorials']
 tags: ['Hugo', 'Bilberry Theme']
 author: "Lednerb"
 ---
-You will find all information to setup this theme with your hugo site
-on the official <br> [Github Repository](https://github.com/Lednerb/bilberry-hugo-theme).
+You will find all information to setup this theme with your Hugo site
+on the official <br> [GitHub Repository](https://github.com/Lednerb/bilberry-hugo-theme).
 
 <!--more-->
 
