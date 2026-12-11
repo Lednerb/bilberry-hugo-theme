@@ -1,195 +1,207 @@
-@import "no-js";
+@use 'theme-variables' as *;
+@use 'no-js';
+@use 'topnav';
+@use 'header';
+@use 'main';
+@use 'articles';
+@use 'pagination';
+@use 'footer';
+@use 'responsive';
 
-.dimbox-caption {
-    font-size: 1.6rem;
-}
+@mixin styles {
+    @include no-js.styles;
 
-.bilberry-hugo-theme {
-    background-color: $page-background-color;
-    font-family: $content-font;
-    color: $text-color;
-    font-size: $content-font-size;
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    .title,
-    .subtitle {
-        font-family: $headline-font;
+    .dimbox-caption {
+        font-size: 1.6rem;
     }
 
-    a {
-        color: inherit;
-        text-decoration: none;
-        transition: all 0.2s ease-in-out;
+    .bilberry-hugo-theme {
+        background-color: $page-background-color;
+        font-family: $content-font;
+        color: $text-color;
+        font-size: $content-font-size;
 
-        &:hover {
-            color: $highlight-color;
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .title,
+        .subtitle {
+            font-family: $headline-font;
         }
 
-        &:focus {
-            outline: none;
-        }
-    }
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
 
-    .highlight {
-        margin: 1em 0;
-
-        div {
-            border-radius: 4px;
-        }
-
-        pre {
-            position: relative;
-            background: transparent;
-            border-radius: 4px;
-
-            code {
-                background-color: inherit;
-                font-family: $code-block-font;
-                border: 0;
-                margin: 0;
-                padding: 1.0em;
-                font-size: 0.9em;
-                white-space: pre;
-                overflow-x: auto;
+            &:hover {
+                color: $highlight-color;
             }
 
-            .copy-button {
-                display: none;
-                position: absolute;
-                top: 5px;
-                right: 5px;
-                background: $page-background-color;
-                padding: 4px;
-                font-size: 12pt;
-                line-height: normal;
-                height: auto;
-            }
-
-            &:hover .copy-button {
-                display: block;
+            &:focus {
+                outline: none;
             }
         }
 
-        td pre {
-            margin-bottom: 1em;
-        }
+        .highlight {
+            margin: 1em 0;
 
-        td:first-child pre code {
-            padding: 0 0 0 1em;
-
-            &:hover .copy-button {
-                display: none;
-            }
-        }
-
-        td:first-child pre {
-            &:hover .copy-button {
-                display: none !important;
+            div {
+                border-radius: 4px;
             }
 
-            code {
+            pre {
+                position: relative;
+                background: transparent;
+                border-radius: 4px;
+
+                code {
+                    background-color: inherit;
+                    font-family: $code-block-font;
+                    border: 0;
+                    margin: 0;
+                    padding: 1.0em;
+                    font-size: 0.9em;
+                    white-space: pre;
+                    overflow-x: auto;
+                }
+
+                .copy-button {
+                    display: none;
+                    position: absolute;
+                    top: 5px;
+                    right: 5px;
+                    background: $page-background-color;
+                    padding: 4px;
+                    font-size: 12pt;
+                    line-height: normal;
+                    height: auto;
+                }
+
+                &:hover .copy-button {
+                    display: block;
+                }
+            }
+
+            td pre {
+                margin-bottom: 1em;
+            }
+
+            td:first-child pre code {
                 padding: 0 0 0 1em;
+
+                &:hover .copy-button {
+                    display: none;
+                }
+            }
+
+            td:first-child pre {
+                &:hover .copy-button {
+                    display: none !important;
+                }
+
+                code {
+                    padding: 0 0 0 1em;
+                }
+            }
+
+            td:nth-child(2) pre code {
+                padding: 0;
             }
         }
 
-        td:nth-child(2) pre code {
-            padding: 0;
+        .tooltipster-light {
+            font-size: 0.75em;
+
+            .tooltipster-content {
+                padding: 6px 10px;
+            }
         }
-    }
 
-    .tooltipster-light {
-        font-size: 0.75em;
-
-        .tooltipster-content {
-            padding: 6px 10px;
+        .bubble .fas {
+            font-size: 15pt;
         }
-    }
 
-    .bubble .fas {
-        font-size: 15pt;
-    }
+        .container {
+            width: $site-width;
+            max-width: 100%;
+        }
 
-    .container {
-        width: $site-width;
-        max-width: 100%;
-    }
+        .ulist {
+            // Fix for asciidoctor-html5s
+            padding-left: 1em;
+        }
 
-    .ulist {
-        // Fix for asciidoctor-html5s
-        padding-left: 1em;
-    }
-
-    ul {
-        list-style: circle;
-        padding-left: inherit;
-    }
-
-    .flexslider {
-        ol,
         ul {
-            list-style: none;
+            list-style: circle;
+            padding-left: inherit;
         }
+
+        .flexslider {
+            ol,
+            ul {
+                list-style: none;
+            }
+        }
+        .flex-control-paging li a {
+            background: rgba($text-color,0.5);
+        }
+        .flex-control-paging li a:hover {
+            background: rgba($text-color,0.7);
+        }
+        .flex-control-paging li a.flex-active {
+            background: rgba($text-color,0.9);
+        }
+
+        .fa-youtube-adblock-proof:before {
+            content: "\F167";
+        }
+
+        #back-to-top-button {
+            display: inline-block;
+            color: $page-background-color;
+            background-color: $base-color;
+            font-size: 2.5em;
+            line-height: 45px;
+            width: 45px;
+            height: 45px;
+            text-align: center;
+            border-radius: 4px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            transition: background-color .3s,
+            opacity .5s, visibility .5s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        #back-to-top-button:hover {
+            cursor: pointer;
+            background-color: $highlight-color;
+        }
+
+        #back-to-top-button.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @include topnav.styles;
+
+        @include header.styles;
+
+        @include main.styles;
+
+        @include articles.styles;
+
+        @include pagination.styles;
+
+        @include footer.styles;
+
+        @include responsive.styles;
     }
-    .flex-control-paging li a {
-        background: rgba($text-color,0.5);
-    }
-    .flex-control-paging li a:hover {
-        background: rgba($text-color,0.7);
-    }
-    .flex-control-paging li a.flex-active {
-        background: rgba($text-color,0.9);
-    }
-
-    .fa-youtube-adblock-proof:before {
-        content: "\F167";
-    }
-
-    #back-to-top-button {
-        display: inline-block;
-        color: $page-background-color;
-        background-color: $base-color;
-        font-size: 2.5em;
-        line-height: 45px;
-        width: 45px;
-        height: 45px;
-        text-align: center;
-        border-radius: 4px;
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        transition: background-color .3s,
-        opacity .5s, visibility .5s;
-        opacity: 0;
-        visibility: hidden;
-        z-index: 1000;
-    }
-
-    #back-to-top-button:hover {
-        cursor: pointer;
-        background-color: $highlight-color;
-    }
-
-    #back-to-top-button.show {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    @import "topnav";
-
-    @import "header";
-
-    @import "main";
-
-    @import "articles";
-
-    @import "pagination";
-
-    @import "footer";
-
-    @import "responsive";
 }

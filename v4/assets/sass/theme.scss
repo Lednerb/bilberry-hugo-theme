@@ -1,5 +1,15 @@
 // The variables below are processed in './layouts/partials/css.html'
 // when it's executed as template by Hugo pipes.
+//
+// The variables are defined in '_theme-variables.scss' and read by the Sass partials.
+// Sass expressions in color params can use the 'sass:color' module functions,
+// for example 'color.adjust(#f1f1f1, $lightness: -60%)'.
+
+@use 'sass:color';
+@use 'sass:meta';
+@use 'theme-variables' as *;
+@use 'fontface';
+@use 'bilberry-hugo-theme';
 
 // Width of the main content area where the the actual content's width is $site-width - 100px
 $site-width: {{ .Param "siteWidth" | default "800px" }};
@@ -25,7 +35,7 @@ $algolia-search-box-background-color: {{ .Param "algoliaSearchBoxBackgroundColor
 $algolia-border-color: {{ .Param "algoliaBorderColor" | default "#e4e4e4" }};
 
 $header-text-color: {{ .Param "headerTextColor" | default "$page-background-color" }};
-$logo-color: {{ .Param "logoColor" | default "darken($page-background-color, 1)" }};
+$logo-color: {{ .Param "logoColor" | default "color.adjust($page-background-color, $lightness: -1%)" }};
 $bubble-color: {{ .Param "bubbleColor" | default "#fff" }};
 $bubble-background-color: {{ .Param "bubbleBackgroundColor" | default "#ccc" }};
 $bubble-hover-color: {{ .Param "bubbleHoverColor" | default "$highlight-color" }};
@@ -41,47 +51,40 @@ $footer-border-color: {{ .Param "footerBorderColor" | default "#eee" }};
 $footer-background-color: {{ .Param "footerBackgroundColor" | default "rgba(#ffffff, 80)" }};
 $footer-headline-color: {{ .Param "footerHeadlineColor" | default "#444" }};
 
-@mixin featuredImage() {
-  .featured-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 5;
-    opacity: 0.25;
-  }
+@mixin styles {
+  // Dependencies
+  @include meta.load-css('_vendor/normalize');
+  @include meta.load-css('_vendor/skeleton');
+  @include meta.load-css('_vendor/flexslider');
+  @include meta.load-css('_vendor/dimbox');
+  @include meta.load-css('_vendor/tooltipster');
+  @include meta.load-css('_vendor/tooltipster-sideTip-light');
+  @include fontface.styles;
+
+  // Base theme styling
+  @include bilberry-hugo-theme.styles;
 }
 
-// Dependencies
-@import '../../assets/sass/_vendor/normalize.scss';
-@import '../../assets/sass/_vendor/skeleton.scss';
-@import '../../assets/sass/_vendor/flexslider.scss';
-@import '../../assets/sass/_vendor/dimbox.scss';
-@import '../../assets/sass/_vendor/tooltipster.scss';
-@import '../../assets/sass/_vendor/tooltipster-sideTip-light.scss';
-@import 'fontface';
+@include styles;
 
-// Base theme styling
-@import 'bilberry-hugo-theme';
-
-.dark-mode {
+// Dark mode: the variables are assigned the dark colors and the whole
+// stylesheet is included again inside '.dark-mode'.
 $page-background-color: {{ .Param "dkPageBackgroundColor" | default "#333" }};
 $base-color: {{ .Param "dkBaseColor" | default "#1d1f38" }};
 $special-color: {{ .Param "dkSpecialColor" | default "#2D3642" }};
-$highlight-color: {{ .Param "dkHighlightColor" | default "saturate(#5c8b59,20)" }};
-$text-color: {{ .Param "dkTextColor" | default "darken(invert(#222), 20)" }};
+$highlight-color: {{ .Param "dkHighlightColor" | default "color.adjust(#5c8b59, $saturation: 20%)" }};
+$text-color: {{ .Param "dkTextColor" | default "color.adjust(color.invert(#222), $lightness: -20%)" }};
 $blockquote-background-color: {{ .Param "dkBlockquoteBackgroundColor" | default "rgba(99,110,110,0.2)" }};
 
 $nav-background-color: {{ .Param "dkNavBackgroundColor" | default "$special-color" }};
-$nav-text-color: {{ .Param "dkNavTextColor" | default "darken(#f1f1f1,20)" }};
+$nav-text-color: {{ .Param "dkNavTextColor" | default "color.adjust(#f1f1f1, $lightness: -20%)" }};
 $algolia-search-box-color: {{ .Param "dkAlgoliaSearchBoxColor" | default "$nav-text-color" }};
 $algolia-search-box-icon-color: {{ .Param "dkAlgoliaSearchBoxIconColor" | default "#888" }};
 $algolia-search-box-background-color: {{ .Param "dkAlgoliaSearchBoxBackgroundColor" | default "#222" }};
 $algolia-border-color: {{ .Param "dkAlgoliaBorderColor" | default "#e4e4e4" }};
 
 $header-text-color: {{ .Param "dkHeaderTextColor" | default "$nav-text-color" }};
-$logo-color: {{ .Param "dkLogoColor" | default "darken(#f1f1f1, 60)" }};
+$logo-color: {{ .Param "dkLogoColor" | default "color.adjust(#f1f1f1, $lightness: -60%)" }};
 $bubble-color: {{ .Param "dkBubbleColor" | default "$logo-color" }};
 $bubble-background-color: {{ .Param "dkBubbleBackgroundColor" | default "#373737" }};
 $bubble-hover-color: {{ .Param "dkBubbleHoverColor" | default "$highlight-color" }};
@@ -89,35 +92,14 @@ $connection-line-color: {{ .Param "dkConnectionLineColor" | default "#444" }};
 $connection-dot-color: {{ .Param "dkConnectionDotColor" | default "#444" }};
 
 $article-background-color: {{ .Param "dkArticleBackgroundColor" | default "#222" }};
-$meta-text-color: {{ .Param "dkMetaTextColor" | default "darken(#f1f1f1,40)" }};
+$meta-text-color: {{ .Param "dkMetaTextColor" | default "color.adjust(#f1f1f1, $lightness: -40%)" }};
 $meta-border-color: {{ .Param "dkMetaBorderColor" | default "#545454" }};
 $continue-reading-hover-color: {{ .Param "dkContinueReadingHoverColor" | default "$meta-text-color" }};
 
 $footer-border-color: {{ .Param "dkFooterBorderColor" | default "#444" }};
 $footer-background-color: {{ .Param "dkFooterBackgroundColor" | default "#222" }};
-$footer-headline-color: {{ .Param "dkFooterHeadlineColor" | default "darken(invert(#444),5)" }};
+$footer-headline-color: {{ .Param "dkFooterHeadlineColor" | default "color.adjust(color.invert(#444), $lightness: -5%)" }};
 
-@mixin featuredImage() {
-  .featured-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 5;
-    opacity: 0.25;
-  }
-}
-
-// Dependencies
-@import '../../assets/sass/_vendor/normalize.scss';
-@import '../../assets/sass/_vendor/skeleton.scss';
-@import '../../assets/sass/_vendor/flexslider.scss';
-@import '../../assets/sass/_vendor/dimbox.scss';
-@import '../../assets/sass/_vendor/tooltipster.scss';
-@import '../../assets/sass/_vendor/tooltipster-sideTip-light.scss';
-@import 'fontface';
-
-// Base theme styling
-@import 'bilberry-hugo-theme';
+.dark-mode {
+  @include styles;
 }

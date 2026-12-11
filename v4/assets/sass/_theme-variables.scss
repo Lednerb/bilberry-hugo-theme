@@ -1,0 +1,42 @@
+// Theme settings shared by the Sass partials.
+// The values are assigned from the theme params in 'theme.scss': first the light
+// colors, then the dark (dk*) colors before the styles are included in '.dark-mode'.
+
+$site-width: null;
+
+$headline-font: null;
+$content-font: null;
+$content-font-size: null;
+$article-footer-font: null;
+$code-block-font: null;
+
+$page-background-color: null;
+$base-color: null;
+$special-color: null;
+$highlight-color: null;
+$text-color: null;
+$blockquote-background-color: null;
+
+$nav-background-color: null;
+$nav-text-color: null;
+$algolia-search-box-color: null;
+$algolia-search-box-icon-color: null;
+$algolia-search-box-background-color: null;
+$algolia-border-color: null;
+
+$header-text-color: null;
+$logo-color: null;
+$bubble-color: null;
+$bubble-background-color: null;
+$bubble-hover-color: null;
+$connection-line-color: null;
+$connection-dot-color: null;
+
+$article-background-color: null;
+$meta-text-color: null;
+$meta-border-color: null;
+$continue-reading-hover-color: null;
+
+$footer-border-color: null;
+$footer-background-color: null;
+$footer-headline-color: null;

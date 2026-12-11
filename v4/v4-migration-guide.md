@@ -49,6 +49,43 @@ example, `baseColor`, `headlineFont` etc. Therefore, any changes you made in `_v
 should be ported to your site's configuration file `hugo.toml`. Read
 the [Layouts, Colors and Fonts](README.md#layout-colors-and-fonts) section in the `v4` **README** guide for more details.
 
+### Sass Expressions in Color Parameters
+
+The theme's Sass files use the [Sass module system](https://sass-lang.com/documentation/at-rules/use/),
+because Sass `@import` rules and global built-in functions such as `darken()` are deprecated and will
+be removed in Dart Sass 3.0.0.
+
+Plain color values in color parameters, for example `highlightColor = "#d35400"` or
+`footerBackgroundColor = "rgba(#ffffff, 80)"`, need no change.
+
+If a color parameter contains a Sass expression with a global color function, it still compiles,
+but Dart Sass prints a deprecation warning on every build, and the expression will stop working with
+Dart Sass 3.0.0. Replace the function with its
+[`sass:color`](https://sass-lang.com/documentation/modules/color/) module equivalent, which is
+available as `color`:
+
+| Before | After |
+| --- | --- |
+| `darken(#f1f1f1, 60)` | `color.adjust(#f1f1f1, $lightness: -60%)` |
+| `lighten($page-background-color, 5)` | `color.adjust($page-background-color, $lightness: 5%)` |
+| `saturate(#5c8b59, 20)` | `color.adjust(#5c8b59, $saturation: 20%)` |
+| `transparentize(#1d1f38, 0.9)` | `color.adjust(#1d1f38, $alpha: -0.9)` |
+| `invert(#222)` | `color.invert(#222)` |
+
+For example:
+
+```toml
+[params]
+  # before
+  dkLogoColor = "darken(#f1f1f1, 60)"
+  # after
+  dkLogoColor = "color.adjust(#f1f1f1, $lightness: -60%)"
+```
+
+If your site overrides any of the theme's Sass partials in `assets/sass/`, update them as well: each
+partial now loads the theme variables with `@use 'theme-variables' as *;` and wraps its rules in a
+`styles` mixin.
+
 ### Image Modal Zoom
 
 The Magnific Popup plugin that provided a lightbox for displaying larger images was replaced with

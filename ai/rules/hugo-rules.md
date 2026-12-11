@@ -56,7 +56,12 @@ follow the patterns already used in `v4/`, and modernize code only when a task a
 - Compile Sass through the existing pipeline: `v4/assets/sass/theme.scss` is processed with
   `resources.ExecuteAsTemplate` and `toCSS` in `v4/layouts/partials/css.html`. Add new styles to the
   matching partial in `v4/assets/sass/` and color values as params in `theme.scss`, with a dark-mode
-  (`dk*`) counterpart.
+  (`dk*`) counterpart and a variable in `_theme-variables.scss`.
+- Use the Sass module system: `@use` and `meta.load-css()` instead of `@import`, and module functions
+  such as `color.adjust()` instead of global functions such as `darken()`. Component partials load the
+  variables with `@use 'theme-variables' as *;` and wrap their rules in a `styles` mixin, because
+  `theme.scss` includes the styles twice: with the light colors and, after assigning the `dk*` colors,
+  inside `.dark-mode`.
 - Bundle JavaScript through `v4/layouts/partials/js.html`. Add theme code to `v4/assets/js/`.
 - Do not edit files in `v4/assets/sass/_vendor/` or `v4/assets/js/_vendor/` by hand. They are copied by
   `v4/scripts/update-node-deps.sh`; follow the **Third-party Dependencies** section of
@@ -69,7 +74,6 @@ it implements, asks for the change:
 
 | Pattern | Where | Reason |
 | --- | --- | --- |
-| Sass `@import` and global functions such as `darken()` | `v4/assets/sass/` | Migration is planned in issue #801. Dark mode depends on importing the theme a second time inside `.dark-mode`. |
 | `layouts/partials/` and `layouts/_default/` instead of the newer `_partials/` layout | `v4/layouts/` | Hugo still supports the older structure, and sites may override these paths. |
 | Concatenated, non-module JavaScript and jQuery | `v4/assets/js/`, `js.html` | Existing behavior and vendor libraries depend on it. |
 | Default avatar from Libravatar and default social-card image from Gravatar | `partials/header.html`, `_default/baseof.html` | Existing sites rely on these defaults when no custom avatar or image is set. |

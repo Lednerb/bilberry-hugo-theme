@@ -978,6 +978,15 @@ $base-color: {{ .Param "baseColor" | default "#1d1f38" }};
   baseColor = "#ff8080"
 ```
 
+Color parameters are inserted into the Sass source, so they may also contain Sass expressions. Use
+the functions of the [`sass:color`](https://sass-lang.com/documentation/modules/color/) module,
+which is available as `color`, and refer to other theme variables by name, for example:
+
+```toml
+[params]
+  dkLogoColor = "color.adjust(#f1f1f1, $lightness: -60%)"
+```
+
 In case you want to add and use additional fonts, for
 example, the [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font, do the following:
 1. Download font files and place them into your site's `/static/fonts` directory.
