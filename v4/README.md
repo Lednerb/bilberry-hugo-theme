@@ -28,7 +28,7 @@ Here's a live [demo site](https://lednerb.github.io/bilberry-hugo-theme) to see 
 
 Support for this theme is provided through the [Issues](https://github.com/Lednerb/bilberry-hugo-theme/issues)
 and [Discussions](https://github.com/Lednerb/bilberry-hugo-theme/discussions) sections of the project.
-Please use the **Issues** section if you would like to report a defect or bug. For any other requests, use the **Discussions** section.
+Please use the **Issues** section if you would like to report a defect or bug. For all other requests, use the **Discussions** section.
 
 Please use the following guidelines if you want to start a discussion:
 
@@ -114,7 +114,7 @@ Please use the following guidelines if you want to start a discussion:
 
 ## Requirements
 
-- **Hugo** (version >= 0.171.2 **extended**), see this [guide](https://gohugo.io/getting-started/installing/) on how to install Hugo.
+- **Hugo** (version >= 0.171.2), see this [guide](https://gohugo.io/getting-started/installing/) on how to install Hugo.
 - **Dart Sass**, required by Hugo to compile the theme's Sass files; see this [guide](https://gohugo.io/functions/css/sass/#dart-sass) on how to install it.
 - **Git**, see this [guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) on how to install Git.
 - **Go** (version >= 1.25.7), optional, required only when the Bilberry theme is used as a Hugo module; see
@@ -329,7 +329,7 @@ Switching between light and dark theme mode can be enabled by setting the `enabl
 
 ### Algolia Search
 
-Bilberry theme includes built-in content search via [Algolia SAAS](https://www.algolia.com/).
+Bilberry theme includes built-in content search via [Algolia SaaS](https://www.algolia.com/).
 You can see this in action on the [demo site](https://lednerb.github.io/bilberry-hugo-theme) by clicking on "hamburger"
 and typing something in the search text field, such as "support."
 
@@ -443,7 +443,7 @@ This summary will also be followed by the _Continue reading_ link.
 
 #### No Summary Split
 
-If you want to display the entire article without the _Continue Reading_ link, set the `noSummary` variable to `true` in
+If you want to display the entire article without the _Continue reading_ link, set the `noSummary` variable to `true` in
 your content file.
 
 ### Open Graph Metadata
@@ -474,13 +474,13 @@ series: ["My Cool Series"]
 
 To enable the automatic creation of a table of contents (TOC), set the `toc` front matter variable to `true` in your
 article.
-If the article's markdown contains appropriate headings, Hugo will generate a table of contents at the beginning of the
+If the article's Markdown contains appropriate headings, Hugo will generate a table of contents at the beginning of the
 article.
 
 By default, a TOC is generated if the content's word count is greater than **400**.
 The `tocMinWordCount` parameter defines this value in the `hugo.toml` configuration file.
 
-The headings that are taken into account for a TOC are from _H2_ (##) to _H5_ (#####) inclusive.
+Headings from _H2_ (##) through _H5_ (#####) are included in the table of contents.
 Also, if you want to display a TOC at a specific point in your article, set the `toc` front matter variable to `false`,
 and use the `toc` shortcode like this:
 
@@ -494,7 +494,7 @@ In case you want to group some articles as a series, you have to add the `series
 and set its value to the name of the series, for example, `series: ["My New Super Series"]`.
 
 The page at `<site-base-url>/series/` will list all the series. To list all articles for a particular series within
-markdown, you can use the `series` shortcode with the series name in question, for instance:
+Markdown, you can use the `series` shortcode with the series name in question, for instance:
 
 ```markdown
 {{< series "My New Super Series" >}}
@@ -527,7 +527,7 @@ gallery: [
 #### Image Modal Zoom
 
 When you include an image larger than the content area, the image becomes interactive, and a larger version can be
-opened in a lightbox. Modal zoom will work only for images that are added using the standard markdown
+opened in a lightbox. Modal zoom will work only for images that are added using the standard Markdown
 annotation, e.g., `![Image alt text](/my_image.png)` or `![Image alt text](/my_image.png "Image figure caption")` for
 images with a figure caption. Please note that this feature will not work for images added using raw HTML.
 
@@ -603,7 +603,7 @@ mp4video: "/<video-file-name>.mp4"
 mp4videoImage: "/<image-video-file-name>.png"
 ```
 
-The second option is to use the `video` shortcode within markdown content in a post of the `article` type as follows:
+The second option is to use the `video` shortcode within Markdown content in a post of the `article` type as follows:
 
 ```markdown
 <!-- YouTube -->
@@ -671,7 +671,7 @@ as follows:
 audiofile: "/<audio-file-name>.mp3"
 ```
 
-The second option is to use the `audio` shortcode within markdown content in a post of the `article` type as follows:
+The second option is to use the `audio` shortcode within Markdown content in a post of the `article` type as follows:
 
 ```markdown
 <!-- Mixcloud -->
@@ -829,17 +829,16 @@ the `hugo.toml` file.
 
 ### Disabled JavaScript Support
 
-Although this theme has a lot of features that only work with enabled JavaScript, it also fully supports disabled
+Although this theme has a lot of features that only work with JavaScript enabled, it also fully supports disabled
 JavaScript.
-Disabled Javascript will not break any styling or essential functionalities of your website.
+Disabling JavaScript will not break any styling or essential functionalities of your website.
 
 You can test the behavior of the [demo site](https://lednerb.github.io/bilberry-hugo-theme) by disabling JavaScript in
 your browser.
 
 ### Trimmed JavaScript Size
 
-By default, this theme's JavaScript bundle contains the [Moment.js](https://momentjs.com/) library, which is large
-enough, though they add real value.
+By default, the theme's JavaScript bundle includes the [Moment.js](https://momentjs.com/) library. Although it increases the bundle size, it provides useful date and time functionality.
 
 Therefore, to reduce the size of the downloaded JavaScript bundle, you can choose whether using the Moment.js library
 remains enabled (currently the default) via the `enableMomentJs` configuration parameter. Setting it to `false` would
@@ -847,7 +846,7 @@ reduce the bundle size by ~262 kB gzipped.
 
 ### Raw HTML
 
-If you want to include raw HTML in your markdown content, set the `unsafe` setting in the `hugo.toml` file to `true`:
+If you want to include raw HTML in your Markdown content, set the `unsafe` setting in the `hugo.toml` file to `true`:
 
 ```toml
 [markup.goldmark]
@@ -884,7 +883,7 @@ To add favicons, proceed with the following steps:
 the `/layouts/partials/favicon.html` file from the theme to your site's `/layouts` directory.
 
 Also, check out this [tutorial](https://www.kiroule.com/article/add-favicon-to-hugo-based-website/) on how to add
-favicons to Bilberry theme-based website.
+favicons to a Bilberry theme-based website.
 
 ### 404 Page
 
@@ -910,7 +909,7 @@ Then you should do the following:
 4. To create new posts, use the `book` post type prefix:
 
 ```shell
-hugo new book/my-favorite-book.md`
+hugo new book/my-favorite-book.md
 ```
 
 If you want to use custom front matter variables, create a `book.md` archetype in your site's `archetypes/` directory.
@@ -932,7 +931,7 @@ You can customize your posts as follows:
 3. A custom icon can be declared per post, by specifying a font-awesome icon in the post's front matter, such
    as `icon: fa-thumb-tack` for a pinned post.
 
-4. If you want to change the default post types(e.g., replace the pencil icon for the `article` post type another one)
+4. If you want to change the default post types (e.g., replace the pencil icon for the `article` post type another one)
    copy the original content type file to your site's `layouts/partials/content-type/` directory and edit it there.
    Otherwise, your changes will be overwritten when you update the theme to the latest version.
 
@@ -989,7 +988,7 @@ which is available as `color`, and refer to other theme variables by name, for e
   dkLogoColor = "color.adjust(#f1f1f1, $lightness: -60%)"
 ```
 
-In case you want to add and use additional fonts, for
+If you want to add and use additional fonts, for
 example, the [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font, do the following:
 1. Download font files and place them into your site's `/static/fonts` directory.
 2. Create a new `customfonts.css` file and place it into your site's `/static` directory. Add to
@@ -1095,7 +1094,7 @@ js_modules = ["//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconse
 Bilberry theme has built-in support for multi-language sites and currently supports translations for more than 20
 languages.
 
-Feel free to submit a request for a new language translation or improve existing ones!
+Feel free to submit a request for a new language translation or improve existing translations!
 
 ## Credits
 
