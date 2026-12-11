@@ -101,6 +101,9 @@ disqusShortname = ""
     # show a language chooser in the header
     showHeaderLanguageChooser = true
 
+    # show a switch between the light and dark theme mode in the header
+    enableLightDarkTheme = true
+
   # Content configuration
     # Enable an optional pinned page to display at the top of the index
     # pinnedPost = "/article/installing-bilberry-theme/"

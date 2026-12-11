@@ -963,8 +963,10 @@ Site layout and styling are implemented using SCSS along with [npm](https://www.
 is only used for dependency management. Layout, colors, fonts, and font sizes can be customized via
 variables defined in the [`v4/assets/sass/theme.scss`](../v4/assets/sass/theme.scss) file. Please note that
 currently only the content font size can be customized. If you want to customize other font sizes,
-you may add a new variable to the theme's `v4/assets/sass/theme.scss` file by submitting a pull
-request. For more details, see this [PR](https://github.com/Lednerb/bilberry-hugo-theme/pull/689).
+you may add a new variable to the theme by submitting a pull request: declare the variable in
+`v4/assets/sass/_theme-variables.scss`, so that the theme's Sass partials can use it, and assign its
+value from a parameter in `v4/assets/sass/theme.scss`; a color variable needs both a light and a dark
+(`dk*`) parameter. For more details, see this [PR](https://github.com/Lednerb/bilberry-hugo-theme/pull/689).
 
 For example, if you want to customize the `$base-color` variable, you should define the `baseColor`
 parameter in your site's `hugo.toml` file.
@@ -976,6 +978,15 @@ $base-color: {{ .Param "baseColor" | default "#1d1f38" }};
 ```toml
 [params]
   baseColor = "#ff8080"
+```
+
+Color parameters are inserted into the Sass source, so they may also contain Sass expressions. Use
+the functions of the [`sass:color`](https://sass-lang.com/documentation/modules/color/) module,
+which is available as `color`, and refer to other theme variables by name, for example:
+
+```toml
+[params]
+  dkLogoColor = "color.adjust(#f1f1f1, $lightness: -60%)"
 ```
 
 In case you want to add and use additional fonts, for
